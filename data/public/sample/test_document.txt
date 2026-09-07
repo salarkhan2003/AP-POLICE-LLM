@@ -1,0 +1,31 @@
+# Test Document for RAG Pipeline
+
+## Overview
+
+This is a test document to verify the RAG pipeline is working correctly.
+
+## Key Information
+
+1. The AP Police LLM system uses RAG for document retrieval
+2. Documents are chunked and embedded before storage
+3. Queries are matched against stored embeddings
+4. Responses include citations to source documents
+
+## Procedures
+
+When a user asks a question:
+1. The query is embedded using sentence-transformers
+2. Relevant chunks are retrieved from pgvector
+3. The LLM generates a response using the retrieved context
+4. Citations are added to track source documents
+
+## Important Notes
+
+- Always cite sources in responses
+- Never fabricate information
+- Use only retrieved context for answers
+- State when information is insufficient
+
+---
+
+*This document is for testing purposes only.*

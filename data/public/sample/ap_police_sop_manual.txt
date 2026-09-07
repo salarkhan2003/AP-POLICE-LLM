@@ -1,0 +1,193 @@
+# Andhra Pradesh Police Standard Operating Procedures
+# Sample Document for Testing
+
+## Document Information
+- **Title:** AP Police SOP Manual - Basic Procedures
+- **Document Type:** SOP
+- **Department:** Andhra Pradesh Police
+- **Version:** 1.0
+- **Issue Date:** 2024-01-15
+- **Classification:** Public
+- **Language:** English
+
+---
+
+## Chapter 1: General Procedures
+
+### 1.1 Introduction
+
+This Standard Operating Procedures (SOP) manual provides guidelines for Andhra Pradesh Police personnel on various aspects of police work. The procedures outlined here are designed to ensure consistency, professionalism, and adherence to legal requirements.
+
+### 1.2 Duties of a Police Officer
+
+Every police officer shall:
+1. Maintain law and order in their jurisdiction
+2. Prevent and detect crime
+3. Protect life and property of citizens
+4. Enforce laws impartially
+5. Serve the community with integrity
+
+### 1.3 Code of Conduct
+
+Police officers must:
+- Report for duty on time
+- Wear proper uniform
+- Carry identification
+- Treat all citizens with respect
+- Maintain confidentiality of sensitive information
+- Avoid conflicts of interest
+
+---
+
+## Chapter 2: First Information Report (FIR)
+
+### 2.1 What is an FIR?
+
+A First Information Report (FIR) is a written document prepared by police when they receive information about a cognizable offense. It is the first step in the criminal justice process.
+
+### 2.2 When to Register an FIR
+
+An FIR must be registered when:
+1. Information is received about a cognizable offense
+2. The offense is serious in nature
+3. There is evidence or reasonable suspicion
+4. The complainant provides written or verbal information
+
+### 2.3 Procedure for Filing an FIR
+
+Step 1: Receive information from the complainant
+Step 2: Record the information in writing
+Step 3: Read back the information to the complainant
+Step 4: Obtain signature of the complainant
+Step 5: Provide a copy of the FIR to the complainant free of cost
+Step 6: Enter the FIR in the General Diary (GD)
+Step 7: Assign FIR number and investigating officer
+
+### 2.4 Contents of an FIR
+
+A standard FIR should include:
+- Date and time of the incident
+- Place of occurrence
+- Name and address of the complainant
+- Name and address of the accused (if known)
+- Description of the offense
+- Section of law applicable
+- Signature of the complainant
+- Signature of the receiving officer
+
+### 2.5 Important Sections of Law
+
+Common sections applied in FIRs:
+- **Section 302 IPC** - Murder
+- **Section 304 IPC** - Culpable homicide not amounting to murder
+- **Section 307 IPC** - Attempt to murder
+- **Section 376 IPC** - Rape
+- **Section 379 IPC** - Theft
+- **Section 420 IPC** - Cheating
+- **Section 498A IPC** - Cruelty by husband or relatives
+- **Section 147 IPC** - Rioting
+
+---
+
+## Chapter 3: Investigation Procedures
+
+### 3.1 Steps of Investigation
+
+The investigation process includes:
+1. Reaching the spot of crime
+2. Securing the scene of crime
+3. Collecting evidence
+4. Recording statements of witnesses
+5. Arresting the accused (if necessary)
+6. Collecting documentary evidence
+7. Preparing case diary
+8. Filing charge sheet
+
+### 3.2 Collection of Evidence
+
+Evidence collection must follow proper procedures:
+- Physical evidence should be handled with gloves
+- Evidence must be properly labeled and sealed
+- Chain of custody must be maintained
+- Evidence should be stored in secure locations
+- All evidence must be documented
+
+### 3.3 Statement Recording
+
+Statements of witnesses should be recorded:
+- In the presence of a witness (mahazar)
+- In the language understood by the witness
+- Without any inducement or threat
+- Accurately and completely
+- Signed by the witness and the recording officer
+
+---
+
+## Chapter 4: Traffic Management
+
+### 4.1 Traffic Duties
+
+Traffic police officers shall:
+1. Direct traffic at intersections
+2. Enforce traffic rules
+3. Issue challans for violations
+4. Assist accident victims
+5. Maintain traffic flow during emergencies
+
+### 4.2 Traffic Violations
+
+Common traffic violations include:
+- Riding without helmet
+- Driving without license
+- Jumping red signal
+- Drunk driving
+- Overspeeding
+- Using mobile phone while driving
+
+---
+
+## Chapter 5: Emergency Response
+
+### 5.1 Types of Emergencies
+
+Emergency situations include:
+- Natural disasters
+- Accidents
+- Criminal incidents
+- Fire incidents
+- Medical emergencies
+- Public disorder
+
+### 5.2 Emergency Response Procedures
+
+1. Receive emergency call
+2. Assess the situation
+3. Deploy appropriate resources
+4. Coordinate with other agencies
+5. Provide assistance
+6. Secure the area
+7. Report to superiors
+
+---
+
+## Appendix A: Important Contacts
+
+- **Police Control Room:** 100
+- **Ambulance:** 108
+- **Fire Brigade:** 101
+- **Women Helpline:** 181
+- **Child Helpline:** 1098
+
+---
+
+## Appendix B: Legal References
+
+- Indian Penal Code (IPC)
+- Code of Criminal Procedure (CrPC)
+- Indian Evidence Act
+- Andhra Pradesh Police Act
+- Information Technology Act
+
+---
+
+*This document is for training and testing purposes only. It is not an official AP Police document.*

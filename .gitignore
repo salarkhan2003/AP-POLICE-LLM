@@ -1,0 +1,106 @@
+# ============================================
+# AP Police LLM - Git Ignore
+# ============================================
+
+# ---- Environment & Secrets ----
+.env
+.env.local
+.env.production
+*.env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ---- Virtual Environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- IDEs ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*.ipynb
+
+# ---- Testing / Coverage ----
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+# ---- Type Checking ----
+.mypy_cache/
+.pytype/
+
+# ---- Model Weights & Artifacts ----
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+*.ptq
+checkpoints/
+models/
+model_weights/
+*.tar.gz
+*.zip
+
+# ---- Large Data Files ----
+*.csv
+*.jsonl
+*.parquet
+*.arrow
+*.sqlite
+*.db
+
+# ---- Docker ----
+docker-compose.override.yml
+
+# ---- Node / Frontend ----
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Miscellaneous ----
+*.bak
+*.tmp
+.cache/
+hf_cache/
+tmp/
+temp/

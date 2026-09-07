@@ -1,0 +1,64 @@
+# Local Development Docker Compose
+# AP Police LLM
+
+services:
+  # PostgreSQL with pgvector
+  postgres:
+    build:
+      context: ../docker
+      dockerfile: Dockerfile.postgres
+    container_name: ap-police-postgres
+    environment:
+      POSTGRES_DB: ap_police_llm
+      POSTGRES_USER: ap_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ap_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ap_user -d ap_police_llm && psql -U ap_user -d ap_police_llm -c \"SELECT 1 FROM pg_extension WHERE extname = 'vector'\" | grep -q 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Backend API
+  backend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.backend
+    container_name: ap-police-backend
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=ap_police_llm
+      - POSTGRES_USER=ap_user
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-ap_password}
+      - DATABASE_URL=postgresql+asyncpg://ap_user:${POSTGRES_PASSWORD:-ap_password}@postgres:5432/ap_police_llm
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-CHANGE-ME-TO-A-RANDOM-SECRET}
+      - DEBUG=true
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../../backend:/app/backend
+      - model_cache:/app/models
+
+  # Frontend
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile.frontend
+    container_name: ap-police-frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  model_cache:
