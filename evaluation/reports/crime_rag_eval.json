@@ -1,0 +1,887 @@
+{
+  "dataset_size": 36,
+  "answerable_count": 33,
+  "unanswerable_count": 3,
+  "retrieval_metrics": {
+    "recall_at_1": 0.4166666666666667,
+    "recall_at_3": 0.6388888888888888,
+    "recall_at_5": 0.7222222222222222,
+    "mrr": 0.5319444444444444,
+    "avg_retrieval_time_ms": 404.9805137846205,
+    "total_questions": 36,
+    "retrieval_success_count": 36
+  },
+  "generation_metrics": null,
+  "results": [
+    {
+      "question": "What is the procedure for registering an FIR under Section 154 of CrPC?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sop Fir Registration"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 13985.31198501587,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the responsibilities of a Station House Officer during preliminary enquiry?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Bns",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 13.256072998046875,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What does the Bharatiya Nyaya Sanhita (BNS) say about punishment for murder?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns"
+      ],
+      "retrieved_titles": [
+        "Sho Booklet English Hindi 1 1",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.5,
+      "retrieval_time_ms": 19.40131187438965,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the key provisions of the Bharatiya Nagarik Suraksha Sanhita (BNSS) regarding investigation?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss",
+        "Sop Fir Registration"
+      ],
+      "retrieved_titles": [
+        "Sho Booklet English Hindi 1 1",
+        "Guidelines Bnss",
+        "Guidelines Bnss",
+        "Bns",
+        "Guidelines Bnss"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.5,
+      "retrieval_time_ms": 11.935949325561523,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "Under what circumstances can a police officer arrest without warrant?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 116.15276336669922,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the role of the SHO in maintaining law and order?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1",
+        "Guidelines Bnss"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.5,
+      "retrieval_time_ms": 38.34986686706543,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the steps for filing a charge sheet under Section 173 CrPC?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sop Fir Registration",
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Guidelines Bnss",
+        "Guidelines Bnss",
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 12.158870697021484,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the definition of a cognizable offence under Indian law?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns",
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 11.224985122680664,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What procedures must be followed when recording a dying declaration?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 11.710643768310547,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the guidelines for conducting a search and seizure operation?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1",
+        "Bns",
+        "Sho Booklet English Hindi 1 1",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.3333333333333333,
+      "retrieval_time_ms": 11.923551559448242,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "How should a First Information Report be transmitted to the concerned police station if the offence occurred elsewhere?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sop Fir Registration"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 11.601448059082031,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the provisions related to bail under BNSS for non-bailable offences?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss",
+        "Bns"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Final Bsa Book",
+        "Bns",
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 10.34998893737793,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the procedure for recording statements of witnesses under Section 161 CrPC?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sop Fir Registration",
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": true,
+      "mrr_value": 0.2,
+      "retrieval_time_ms": 9.868383407592773,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the powers of a Station House Officer regarding station diary entries?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": true,
+      "mrr_value": 0.2,
+      "retrieval_time_ms": 9.017467498779297,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What sections of BNS deal with offences against the state?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns"
+      ],
+      "retrieved_titles": [
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1",
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 8.27789306640625,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the procedure for handling juveniles in conflict with law?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Guidelines Bnss",
+        "Sho Booklet English Hindi 1 1",
+        "Bns",
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.5,
+      "retrieval_time_ms": 8.238792419433594,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the requirements for conducting a test identification parade (TIP)?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Bns",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": true,
+      "mrr_value": 0.25,
+      "retrieval_time_ms": 8.264303207397461,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What provisions exist under BNSS for protection of witnesses?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 9.177923202514648,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the procedure for handling a missing persons complaint?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Sop Fir Registration",
+        "Bns",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 8.149862289428711,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the powers of a police officer to use force during arrest?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns",
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 8.426427841186523,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the timeline for completing investigation under BNSS?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1",
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 8.216619491577148,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the procedures for handling evidence at a crime scene?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Sop Fir Registration",
+        "Bns",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 8.830785751342773,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the sections of BNS that deal with sexual offences?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns"
+      ],
+      "retrieved_titles": [
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1",
+        "Bns",
+        "Bns",
+        "Bns"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.3333333333333333,
+      "retrieval_time_ms": 9.533882141113281,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the procedure for handling a case of unnatural death?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 9.274721145629883,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the provisions for electronic evidence under BNSS?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Sop Fir Registration",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 12.636423110961914,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the disciplinary actions that can be taken against a police officer for misconduct?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Sop Fir Registration",
+        "Bns",
+        "Sop Fir Registration",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 9.306669235229492,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the procedure for registration of a non-cognizable report (NCR)?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sop Fir Registration"
+      ],
+      "retrieved_titles": [
+        "Sop Fir Registration",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Sop Fir Registration",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 8.588314056396484,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the rights of an arrested person as per BNS and BNSS?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns",
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Bns",
+        "Sho Booklet English Hindi 1 1",
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 15.242576599121094,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the procedures for handling property recovered during investigation?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": false,
+      "recall_at_5": false,
+      "mrr_value": 0.0,
+      "retrieval_time_ms": 38.78474235534668,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the offences related to cybercrime under BNS?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Bns"
+      ],
+      "retrieved_titles": [
+        "Sho Booklet English Hindi 1 1",
+        "Bns",
+        "Bns",
+        "Sho Booklet English Hindi 1 1",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.5,
+      "retrieval_time_ms": 24.8873233795166,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What are the procedures for handling a mob violence or riot situation?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Sho Booklet English Hindi 1 1",
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 14.534950256347656,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the time limit for opposing a bail application under BNSS?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Sho Booklet English Hindi 1 1",
+        "Sop Fir Registration",
+        "Bns",
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "recall_at_1": false,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 0.3333333333333333,
+      "retrieval_time_ms": 17.23647117614746,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the process for extradition of an accused person to India?",
+      "question_type": "answerable",
+      "expected_source_documents": [
+        "Guidelines Bnss"
+      ],
+      "retrieved_titles": [
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns",
+        "Bns"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 19.343137741088867,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "How many moons does Mars have?",
+      "question_type": "unanswerable",
+      "expected_source_documents": [],
+      "retrieved_titles": [
+        "H2023 45",
+        "H2023 45",
+        "H2023 45",
+        "H2023 45",
+        "H2023 45"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 19.687414169311523,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the GDP of Andhra Pradesh in 2025-26?",
+      "question_type": "unanswerable",
+      "expected_source_documents": [],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 21.759033203125,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    },
+    {
+      "question": "What is the recipe for Hyderabadi biryani?",
+      "question_type": "unanswerable",
+      "expected_source_documents": [],
+      "retrieved_titles": [
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book",
+        "Final Bsa Book"
+      ],
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "mrr_value": 1.0,
+      "retrieval_time_ms": 18.63694190979004,
+      "generated_answer": null,
+      "citations": null,
+      "grounded": null,
+      "abstention_correct": null,
+      "generation_time_ms": 0.0
+    }
+  ],
+  "timestamp": "2026-09-07 17:28:56",
+  "model_used": "N/A",
+  "index_chunks": 537
+}
