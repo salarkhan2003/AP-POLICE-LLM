@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     # LLM Configuration
     LLM_PROVIDER: str = "mock"  # groq | mock
-    GROQ_MODEL: str = "llama-3.1-8b-instant"
+    GROQ_MODEL: str = "qwen/qwen3.8-27b"
     GROQ_API_KEY: str = ""
     MAX_NEW_TOKENS: int = 2048
     TEMPERATURE: float = 0.7
