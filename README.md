@@ -6,8 +6,8 @@
 
 ## Project Status
 
-> **Phase 2: Real Local LLM Integration**
-> This repository implements a complete local RAG pipeline with real LLM generation using Qwen3-1.7B.
+> **Phase 3: Demo with Groq API + FAISS RAG**
+> Fast cloud inference via Groq API. Local FAISS vector index for RAG. No Docker, no PostgreSQL, no GPU required.
 
 ---
 
@@ -25,43 +25,15 @@ The system assists with:
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                      OFFICER / USER                     │
-└─────────────────────────┬───────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│                     AI COPILOT                          │
-│                    (Frontend)                           │
-└─────────────────────────┬───────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│                    BACKEND API                          │
-│                   (FastAPI)                             │
-└─────────────────────────┬───────────────────────────────┘
-                          │
-          ┌───────────────┼───────────────┐
-          │               │               │
-          ▼               ▼               ▼
-┌──────────────┐ ┌──────────────┐ ┌──────────────┐
-│  Embedding   │ │  Retrieval   │ │     LLM      │
-│   Service    │ │   Service    │ │   Provider   │
-└──────────────┘ └──────────────┘ └──────────────┘
-          │               │               │
-          ▼               ▼               ▼
-┌──────────────┐ ┌──────────────┐ ┌──────────────┐
-│    pgvector  │ │   Citation   │ │   Prompt     │
-│  (PostgreSQL)│ │   Tracker    │ │   Builder    │
-└──────────────┘ └──────────────┘ └──────────────┘
+User → Next.js Copilot UI → FastAPI → Demo RAG (FAISS) → Prompt Builder → Groq API → Answer + Citations
 ```
 
-### RAG Pipeline
+### Demo RAG Pipeline
 
 ```
-Document → Parsing → Cleaning → Chunking → Embeddings → pgvector
-                                                          ↓
-User Query → Embedding → Retrieval → Reranking → LLM → Cited Response
+data/public/*.txt → Chunking → Embeddings (sentence-transformers) → FAISS Index
+                                                                      ↓
+User Query → Embedding → FAISS Search → Prompt Builder → Groq API → Cited Response
 ```
 
 ## Quick Start
@@ -70,8 +42,7 @@ User Query → Embedding → Retrieval → Reranking → LLM → Cited Response
 
 - Python 3.12+
 - Node.js 18+
-- Docker & Docker Compose
-- Git
+- A Groq API key (free at https://console.groq.com)
 
 ### Setup
 
@@ -88,22 +59,17 @@ python -m venv .venv
 # Install dependencies
 pip install -e ".[dev]"
 
-# Install additional RAG dependencies
-pip install pymupdf python-docx sentence-transformers asyncpg pgvector torch transformers
-
 # Copy environment configuration
 cp .env.example .env
-# Edit .env with your settings (especially POSTGRES_PASSWORD)
 
-# Start PostgreSQL with pgvector
-docker-compose -f deployment/compose/docker-compose.yml up -d
+# Edit .env and set your Groq API key:
+# GROQ_API_KEY=gsk_...
 
-# Initialize database and ingest sample documents
-python -m rag.ingestion.ingest --input data/public/ --initialize-db
+# Build the demo FAISS index from sample documents
+python -m rag.ingestion.demo_ingest
 
 # Start backend server
-cd backend
-python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
 
 # Start frontend (in a separate terminal)
 cd frontend
@@ -111,47 +77,17 @@ npm install
 npm run dev
 ```
 
-### Windows Setup
+### What You Need
 
-```powershell
-# Create virtual environment
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-
-# Install dependencies
-pip install -e ".[dev]"
-pip install pymupdf python-docx sentence-transformers asyncpg pgvector torch transformers
-
-# Start PostgreSQL
-docker-compose -f deployment/compose/docker-compose.yml up -d
-
-# Initialize database
-python -m rag.ingestion.ingest --input data/public/ --initialize-db
-
-# Start backend
-cd backend
-python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-
-# Start frontend
-cd frontend
-npm install
-npm run dev
-```
-
-## Usage
-
-### Ingest Documents
-
-```bash
-# Ingest all documents from data/public/
-python -m rag.ingestion.ingest --input data/public/
-
-# Ingest a specific file
-python -m rag.ingestion.ingest --input data/public/sample/ap_police_sop_manual.txt
-
-# Initialize database (first time only)
-python -m rag.ingestion.ingest --input data/public/ --initialize-db
-```
+| Requirement | Needed? |
+|-------------|---------|
+| Python 3.12+ | Yes |
+| Groq API key | Yes (free) |
+| Node.js 18+ | Yes (for frontend) |
+| Docker | **No** |
+| PostgreSQL | **No** |
+| NVIDIA GPU | **No** |
+| Qwen model download | **No** |
 
 ### Query the API
 
@@ -172,11 +108,10 @@ curl http://localhost:8000/api/copilot/model/info
 
 ```bash
 make help           # Show all available commands
+make ingest         # Build FAISS demo index
 make test           # Run all tests
 make lint           # Run linter
 make format         # Format code
-make docker-up      # Start Docker services
-make docker-down    # Stop Docker services
 ```
 
 ## Configuration
@@ -186,59 +121,38 @@ make docker-down    # Stop Docker services
 Key configuration in `.env`:
 
 ```env
-# Database
-DATABASE_URL=postgresql+asyncpg://ap_user:CHANGE-ME@localhost:5432/ap_police_llm
+# LLM (Groq API)
+LLM_PROVIDER=groq
+GROQ_MODEL=llama-3.1-8b-instant
+GROQ_API_KEY=gsk_...
 
-# Embeddings
+# Embeddings (local, no API key)
 EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
-EMBEDDING_DIMENSION=384
 
-# RAG
+# Demo RAG
+DEMO_INDEX_DIR=./demo_index
 RAG_TOP_K=5
-RAG_CHUNK_SIZE=512
-RAG_CHUNK_OVERLAP=64
-
-# LLM Configuration
-LLM_PROVIDER=qwen_local
-LLM_MODEL=Qwen/Qwen3-1.7B
-LLM_DEVICE=auto
-LOCAL_MODEL_4BIT=true
-MAX_NEW_TOKENS=2048
-TEMPERATURE=0.7
-TOP_P=0.9
 ```
 
-### LLM Configuration
+### LLM Provider
 
-The system supports three LLM providers:
+The system uses Groq API for fast cloud inference:
 
-1. **Qwen Local** (`LLM_PROVIDER=qwen_local`) — **Recommended**
-   - Uses local Qwen model with 4-bit quantization
-   - Automatic CUDA/CPU fallback
-   - Lazy loads model on first query
-   - Requires: `pip install transformers torch accelerate bitsandbytes`
+- **Groq** (`LLM_PROVIDER=groq`) — Fast, free tier available
+  - Models: `llama-3.1-8b-instant`, `llama-3.3-70b-versatile`, `mixtral-8x7b-32768`
+  - Free: 30 requests/minute
+  - API key: https://console.groq.com
 
-2. **HuggingFace** (`LLM_PROVIDER=huggingface`)
-   - Uses local Hugging Face models (no quantization)
-   - Auto-detects CUDA/MPS/CPU
+### Demo RAG
 
-3. **Mock** (`LLM_PROVIDER=mock`)
-   - Returns placeholder responses
-   - For testing without GPU
+The demo uses FAISS for local vector search:
 
-### Device Detection
+1. Documents in `data/public/` are chunked and embedded
+2. Embeddings are stored in a FAISS index (`demo_index/`)
+3. At query time, relevant chunks are retrieved and sent to Groq with the prompt
+4. Groq generates a cited response
 
-The system automatically detects the best available device:
-- **CUDA** (NVIDIA GPU) - Best performance
-- **MPS** (Apple Silicon) - Good performance on Mac
-- **CPU** - Works everywhere, slower
-
-### Configuration Files
-
-- `.env` - Environment variables (not committed)
-- `.env.example` - Environment template
-- `pyproject.toml` - Python project configuration
-- `frontend/package.json` - Frontend dependencies
+**To add more documents:** Place `.txt` files in `data/public/` and run `python -m rag.ingestion.demo_ingest`.
 
 ## Project Structure
 
@@ -246,93 +160,58 @@ The system automatically detects the best available device:
 ap-police-llm/
 ├── backend/            # FastAPI backend
 │   ├── app/
-│   │   ├── api/        # API endpoints
+│   │   ├── api/        # API endpoints (copilot, health)
 │   │   ├── core/       # Configuration
-│   │   ├── llm/        # LLM providers
-│   │   └── services/   # Business logic
-│   └── tests/
-├── data/               # Data directories
-│   └── public/         # Public documents
-├── deployment/         # Docker configurations
-├── docs/               # Documentation
-├── evaluation/         # Evaluation framework
-├── frontend/           # Next.js frontend
-├── preprocessing/      # Data preprocessing
+│   │   └── llm/        # LLM providers (Groq, Mock)
+├── data/
+│   └── public/         # Sample documents (.txt)
 ├── rag/                # RAG pipeline
-│   ├── ingestion/      # Document ingestion
-│   ├── embeddings/     # Embedding services
-│   ├── vector_store/   # pgvector storage
+│   ├── ingestion/      # Document ingestion (demo_ingest.py)
+│   ├── embeddings/     # Sentence-transformers embeddings
+│   ├── vector_store/   # FAISS vector store (demo)
 │   ├── retrieval/      # Document retrieval
 │   ├── reranking/      # Result reranking
 │   ├── generation/     # Prompt construction
 │   └── citations/      # Citation tracking
-└── training/           # Model training
+├── preprocessing/      # Data preprocessing
+├── frontend/           # Next.js frontend
+├── tests/              # Test suite
+└── docs/               # Documentation
 ```
-
-## API Endpoints
-
-### System
-
-- `GET /health` - Health check
-- `GET /version` - Version information
-
-### Copilot
-
-- `POST /api/copilot/query` - Query the AI copilot
-- `GET /api/copilot/conversations` - List conversations
-- `GET /api/copilot/model/info` - Get LLM model information
-
-## Documentation
-
-Detailed documentation is available in the `docs/` directory:
-
-- [Architecture](docs/architecture.md) - System architecture and design
-- [RAG Strategy](docs/rag-strategy.md) - Retrieval-Augmented Generation design
-- [Model Strategy](docs/model-strategy.md) - LLM selection and fine-tuning approach
-- [Security](docs/security.md) - Security policies and threat model
-- [API Design](docs/api-design.md) - API endpoint specifications
 
 ## Testing
 
 ```bash
 # Run all unit tests
+pytest tests/ -v
+
+# Run RAG-specific tests
 pytest tests/test_rag_components.py -v
 
-# Run local Qwen3 test (standalone, requires model download first time)
-python test_qwen.py
-
-# Run integration tests (requires model + database)
-RUN_LLM_INTEGRATION_TESTS=true pytest tests/test_rag_components.py -v
-
-# Check LLM configuration
-python -m backend.app.llm_info
+# Run end-to-end demo test
+python tests/test_end_to_end.py
 ```
 
-## Current Limitations
+## Security
 
-1. **Model Loading Time**: First query may take 30-60 seconds to load the model
-2. **GTX 1650 (4GB VRAM)**: Works with 4-bit quantization; longer prompts may cause OOM
-3. **No Authentication**: Authentication is not yet implemented. The API is open for testing.
-4. **Limited Document Types**: Currently supports PDF, DOCX, and TXT. More formats can be added.
-5. **Basic Chunking**: Uses fixed-size chunking. Semantic chunking can be improved.
-6. **Single Embedding Model**: Uses all-MiniLM-L6-v2. Better models available for production.
+- **API key is backend-only** — never exposed to the frontend or browser
+- **No sensitive data sent to Groq** — only public/sample documents used in demo
+- `.env` is excluded from Git via `.gitignore`
 
-## Next Steps
+## Documentation
 
-1. **Add Authentication**: Implement JWT-based authentication
-2. **Improve Chunking**: Add semantic chunking with section awareness
-3. **Add Reranking**: Implement cross-encoder reranking
-4. **Fine-tuning**: Fine-tune LLM on AP Police domain data (Phase 3)
-5. **Evaluation**: Run comprehensive evaluation benchmarks
-6. **UI Improvements**: Add conversation history and document upload
+- [Architecture](docs/architecture.md)
+- [RAG Strategy](docs/rag-strategy.md)
+- [Model Strategy](docs/model-strategy.md)
+- [Security](docs/security.md)
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Proprietary - For authorized AP Police research use only.
+Proprietary — For authorized AP Police research use only.
 
 ---
 

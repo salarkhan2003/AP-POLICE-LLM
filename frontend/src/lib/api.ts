@@ -105,10 +105,10 @@ class APIClient {
   /**
    * Chat with copilot.
    */
-  async chat(message: string, conversationId?: string) {
-    return this.request("/api/v1/copilot/chat", {
+  async chat(query: string, topK = 5) {
+    return this.request("/api/copilot/query", {
       method: "POST",
-      body: { message, conversation_id: conversationId },
+      body: { query, top_k: topK },
     });
   }
 

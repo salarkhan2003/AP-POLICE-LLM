@@ -1,30 +1,22 @@
-"""End-to-end test script for AP Police LLM.
+"""End-to-end test for the demo RAG pipeline with Groq.
 
-This script tests the complete RAG pipeline with the real LLM.
-Run after:
-1. Starting PostgreSQL: docker-compose -f deployment/compose/docker-compose.yml up -d
-2. Ingesting documents: python -m rag.ingestion.ingest --input data/public/ --initialize-db
-3. Starting backend: python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-
-Usage:
-    python tests/test_end_to_end.py
+No PostgreSQL, no Docker, no GPU needed.
+Just: Groq API key + FAISS index built from data/public/.
 """
 
 import asyncio
 import sys
 import os
 
-# Add parent directory to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 async def test_rag_pipeline():
-    """Test the complete RAG pipeline."""
+    """Test the complete RAG pipeline with Groq."""
     print("=" * 60)
-    print("AP Police LLM - End-to-End Test")
+    print("AP Police LLM - End-to-End Demo Test")
     print("=" * 60)
 
-    # Test questions
     test_questions = [
         "What is an FIR?",
         "What does the sample SOP say about reporting an incident?",
@@ -32,10 +24,9 @@ async def test_rag_pipeline():
     ]
 
     try:
-        # Import components
         from rag.retrieval.retrieval_service import RetrievalService
         from rag.embeddings.embedding_service import SentenceTransformerEmbedding
-        from rag.vector_store.pgvector_store import PgVectorStore
+        from rag.vector_store.faiss_store import FaissVectorStore
         from rag.generation.prompt_builder import PromptBuilder
         from rag.citations.citation_tracker import CitationTracker
         from backend.app.llm.provider import create_llm_provider
@@ -43,26 +34,22 @@ async def test_rag_pipeline():
 
         print("\n1. Initializing services...")
         embedding_service = SentenceTransformerEmbedding()
-        vector_store = PgVectorStore(settings.database_url)
+        vector_store = FaissVectorStore(index_dir=settings.DEMO_INDEX_DIR)
         retrieval_service = RetrievalService(
             embedding_service=embedding_service,
-            vector_store=vector_store
+            vector_store=vector_store,
         )
         prompt_builder = PromptBuilder()
-        llm_provider = create_llm_provider(
-            provider_type=settings.LLM_PROVIDER,
-            model_name=settings.LLM_MODEL,
-            device=settings.LLM_DEVICE,
-        )
+        llm_provider = create_llm_provider(provider_type=settings.LLM_PROVIDER)
 
         print(f"   Provider: {type(llm_provider).__name__}")
-        print(f"   Model: {settings.LLM_MODEL}")
+        print(f"   Model: {settings.GROQ_MODEL}")
+        print(f"   Indexed chunks: {vector_store.chunk_count()}")
 
-        print("\n2. Testing retrieval...")
+        print("\n2. Testing retrieval + generation...")
         for i, question in enumerate(test_questions, 1):
             print(f"\n   Question {i}: {question}")
 
-            # Retrieve relevant chunks
             retrieval_result = await retrieval_service.retrieve(
                 query=question,
                 top_k=5,
@@ -70,12 +57,10 @@ async def test_rag_pipeline():
 
             print(f"   Retrieved {len(retrieval_result.chunks)} chunks")
 
-            # Track citations
             citation_tracker = CitationTracker()
             for chunk in retrieval_result.chunks:
                 citation_tracker.add_citation(chunk, chunk.get("score", 0.0))
 
-            # Build prompt
             prompt = prompt_builder.build(
                 query=question,
                 context_chunks=retrieval_result.chunks,
@@ -84,18 +69,18 @@ async def test_rag_pipeline():
 
             print(f"   Prompt length: {len(prompt)} chars")
 
-            # Generate response
-            print(f"   Generating response...")
-            response_text = await llm_provider.generate(
-                prompt,
-                max_tokens=settings.MAX_NEW_TOKENS,
-                temperature=settings.TEMPERATURE,
-                top_p=settings.TOP_P,
-            )
+            if settings.GROQ_API_KEY and settings.GROQ_API_KEY != "your-groq-api-key-here":
+                print("   Generating response via Groq...")
+                response_text = await llm_provider.generate(
+                    prompt,
+                    max_tokens=settings.MAX_NEW_TOKENS,
+                    temperature=settings.TEMPERATURE,
+                    top_p=settings.TOP_P,
+                )
+                print(f"   Response: {response_text[:200]}...")
+            else:
+                print("   [SKIP] No Groq API key — skipping live generation")
 
-            print(f"   Response: {response_text[:200]}...")
-
-            # Format sources
             citations = citation_tracker.get_citations()
             print(f"   Citations: {len(citations)}")
 
@@ -105,7 +90,7 @@ async def test_rag_pipeline():
             print(f"   {key}: {value}")
 
         print("\n" + "=" * 60)
-        print("End-to-end test completed successfully!")
+        print("End-to-end demo test completed successfully!")
         print("=" * 60)
 
         return True

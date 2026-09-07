@@ -8,7 +8,7 @@ from typing import Optional
 from dataclasses import dataclass
 
 from rag.embeddings.embedding_service import SentenceTransformerEmbedding, EmbeddingService
-from rag.vector_store.pgvector_store import PgVectorStore
+from rag.vector_store.faiss_store import FaissVectorStore
 from rag.chunking.text_chunker import RAGTextChunker, RAGChunk
 from preprocessing.loaders.pdf_loader import PDFLoader
 from preprocessing.loaders.docx_loader import DOCXLoader
@@ -34,7 +34,7 @@ class DocumentIngestionPipeline:
     def __init__(
         self,
         embedding_service: Optional[EmbeddingService] = None,
-        vector_store: Optional[PgVectorStore] = None,
+        vector_store: Optional[FaissVectorStore] = None,
         chunk_size: int = 512,
         chunk_overlap: int = 64,
     ):
@@ -173,7 +173,6 @@ class DocumentIngestionPipeline:
 
             # Store in vector store
             if self.vector_store:
-                await self.vector_store.add_document(document)
                 await self.vector_store.add(chunks_for_storage)
 
             return IngestionResult(

@@ -1,6 +1,6 @@
 """Copilot chat endpoints."""
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import Optional, List
 from uuid import uuid4
@@ -8,7 +8,7 @@ import logging
 
 from rag.retrieval.retrieval_service import RetrievalService
 from rag.embeddings.embedding_service import SentenceTransformerEmbedding
-from rag.vector_store.pgvector_store import PgVectorStore
+from rag.vector_store.faiss_store import FaissVectorStore
 from rag.generation.prompt_builder import PromptBuilder
 from rag.citations.citation_tracker import CitationTracker
 from backend.app.llm.provider import create_llm_provider, LLMProvider
@@ -22,17 +22,12 @@ router = APIRouter()
 
 def get_llm_provider() -> LLMProvider:
     """Get LLM provider from settings."""
-    return create_llm_provider(
-        provider_type=settings.LLM_PROVIDER,
-        model_name=settings.LLM_MODEL,
-        device=settings.LLM_DEVICE,
-        use_4bit=settings.LOCAL_MODEL_4BIT,
-    )
+    return create_llm_provider(provider_type=settings.LLM_PROVIDER)
 
 
-# Initialize services (will be replaced with proper dependency injection)
+# Initialize services (demo mode — FAISS + Groq)
 embedding_service = SentenceTransformerEmbedding()
-vector_store = PgVectorStore(settings.database_url)
+vector_store = FaissVectorStore(index_dir=settings.DEMO_INDEX_DIR)
 retrieval_service = RetrievalService(embedding_service=embedding_service, vector_store=vector_store)
 prompt_builder = PromptBuilder()
 llm_provider = get_llm_provider()
@@ -73,14 +68,15 @@ async def query_copilot(request: ChatRequest):
 
     This endpoint processes a user query through the RAG pipeline:
     1. Generates query embedding
-    2. Retrieves relevant documents
+    2. Retrieves relevant documents from FAISS demo index
     3. Builds a grounded prompt
-    4. Generates response with citations
+    4. Generates response via Groq API
+    5. Returns answer with citations
     """
     retrieval_chunks = []
     retrieval_error = None
 
-    # Step 1: Try RAG retrieval — non-fatal if DB is unavailable
+    # Step 1: Try RAG retrieval — non-fatal if index is empty
     try:
         retrieval_result = await retrieval_service.retrieve(
             query=request.query,
@@ -113,7 +109,7 @@ async def query_copilot(request: ChatRequest):
     )
 
     # Update health status on first successful generation
-    set_model_status(True, settings.LLM_PROVIDER, settings.LLM_MODEL)
+    set_model_status(True, settings.LLM_PROVIDER, settings.GROQ_MODEL)
 
     # Step 5: Format sources
     sources = []
