@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     TEMPERATURE: float = 0.7
     TOP_P: float = 0.9
 
+    # HuggingFace
+    HF_HOME: str = "./hf_cache"
+    HF_TOKEN: str = ""
+
     # Embeddings
     EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     EMBEDDING_DIMENSION: int = 384
@@ -68,6 +72,14 @@ class Settings(BaseSettings):
             f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
         )
+
+    @property
+    def hf_home(self) -> str:
+        """Get HuggingFace cache directory, creating it if needed."""
+        import os
+        path = self.HF_HOME
+        os.makedirs(path, exist_ok=True)
+        return path
 
     def warn_defaults(self):
         """Log warnings for insecure default values in production."""

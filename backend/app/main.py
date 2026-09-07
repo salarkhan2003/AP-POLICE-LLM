@@ -1,5 +1,6 @@
 """FastAPI application for AP Police LLM."""
 
+import os
 import logging
 from contextlib import asynccontextmanager
 
@@ -12,11 +13,32 @@ from backend.app.core.config import settings
 logger = logging.getLogger(__name__)
 
 
+def _log_startup_diagnostics():
+    """Log GPU, model, and environment info at startup."""
+    try:
+        import torch
+        cuda_ok = torch.cuda.is_available()
+        gpu_name = torch.cuda.get_device_name(0) if cuda_ok else "N/A"
+        vram = f"{torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB" if cuda_ok else "N/A"
+        logger.info(f"CUDA available: {cuda_ok}  |  GPU: {gpu_name}  |  VRAM: {vram}")
+    except Exception as e:
+        logger.warning(f"Could not detect GPU: {e}")
+
+    logger.info(
+        f"LLM provider={settings.LLM_PROVIDER}  model={settings.LLM_MODEL}  "
+        f"device={settings.LLM_DEVICE}  4bit={settings.LOCAL_MODEL_4BIT}"
+    )
+    logger.info(f"HF_HOME={settings.hf_home}")
+    logger.info(f"DATABASE_URL host={settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}")
+    logger.info(f"CORS origins={settings.CORS_ORIGINS}")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifecycle: startup and shutdown."""
     logger.info("Starting AP Police LLM API (env=%s)", settings.APP_ENV)
     settings.warn_defaults()
+    _log_startup_diagnostics()
     yield
     logger.info("Shutting down AP Police LLM API")
 

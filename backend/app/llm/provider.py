@@ -1,10 +1,18 @@
 """LLM provider abstraction."""
 
+import os
 from abc import ABC, abstractmethod
 from typing import Optional
 import logging
 
 logger = logging.getLogger(__name__)
+
+# Ensure HuggingFace cache dir is set before any HF import
+HF_HOME = os.getenv("HF_HOME", "./hf_cache")
+os.environ.setdefault("HF_HOME", HF_HOME)
+os.environ.setdefault("TRANSFORMERS_CACHE", HF_HOME)
+os.makedirs(HF_HOME, exist_ok=True)
+logger.info(f"HuggingFace cache: {HF_HOME}")
 
 
 class LLMProvider(ABC):

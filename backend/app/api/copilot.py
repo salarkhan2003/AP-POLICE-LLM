@@ -113,7 +113,7 @@ async def query_copilot(request: ChatRequest):
     )
 
     # Update health status on first successful generation
-    set_model_status(True, settings.LLM_PROVIDER)
+    set_model_status(True, settings.LLM_PROVIDER, settings.LLM_MODEL)
 
     # Step 5: Format sources
     sources = []

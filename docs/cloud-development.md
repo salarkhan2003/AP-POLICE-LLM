@@ -201,3 +201,86 @@ python -m rag.ingestion.ingest --input data/public/ --initialize-db
 | `OOM` on model load | Close other apps, increase page file, or use 4-bit quantization |
 | `CORS error` in frontend | Add frontend URL to `CORS_ORIGINS` |
 | `model not loading` | Check GPU memory, check `LLM_PROVIDER` env var |
+| `HF_HOME not writable` | Mount a volume or set `HF_HOME` to a writable path |
+
+## GPU Cloud Deployment
+
+### Prerequisites
+- NVIDIA GPU with CUDA 12.4+ (T4 16GB recommended, A10G/A100 for heavy loads)
+- 16GB+ system RAM
+- 20GB+ storage (model weights ~3.5GB, plus embedding model)
+- NVIDIA Container Toolkit installed on host
+- Docker with GPU support (`docker run --gpus all`)
+
+### Build
+```powershell
+# From repo root
+docker build -f deployment/docker/Dockerfile.backend -t ap-police-backend .
+
+# Verify GPU access
+docker run --rm --gpus all nvidia/cuda:12.4.1-runtime-ubuntu22.04 nvidia-smi
+```
+
+### Run with GPU
+```powershell
+docker run --gpus all -p 8000:8000 \
+  -e DATABASE_URL="postgresql+asyncpg://user:pass@host:5432/ap_police_llm" \
+  -e LLM_PROVIDER=qwen_local \
+  -e LLM_MODEL=Qwen/Qwen3-1.7B \
+  -e LOCAL_MODEL_4BIT=true \
+  -e JWT_SECRET_KEY="your-secret" \
+  -e APP_ENV=production \
+  -e DEBUG=false \
+  -e HF_HOME=/app/hf_cache \
+  -v hf_cache:/app/hf_cache \
+  ap-police-backend
+```
+
+### Model caching
+The model is downloaded once on first request and cached in `HF_HOME` (default `./hf_cache`). Mount a persistent volume to avoid re-downloading on every deployment:
+
+```powershell
+-v hf_cache:/app/hf_cache
+```
+
+### Health check after deployment
+```bash
+curl http://localhost:8000/health
+```
+Response includes `gpu.cuda_available`, `gpu.gpu_name`, `gpu.vram_gb`, `checks.model`, `checks.quantization`.
+
+### Deployment smoke test
+```powershell
+# Quick (mock provider, no GPU needed)
+python test_deployment.py
+
+# Full (loads Qwen, tests generation)
+python test_deployment.py --live
+
+# With DB check
+python test_deployment.py --live --db
+```
+
+### GPU memory sizing
+| Model | Quantization | VRAM Required |
+|-------|-------------|---------------|
+| Qwen3-1.7B | 4-bit (nf4) | ~1.5 GB |
+| Qwen3-1.7B | FP16 | ~3.5 GB |
+| Qwen3-1.7B | FP32 | ~7 GB |
+
+For a GTX 1650 4GB, use 4-bit quantization (`LOCAL_MODEL_4BIT=true`).
+
+### Platform-specific instructions
+
+**AWS ECS + GPU**
+- Instance: `g4dn.xlarge` (T4 16GB)
+- Task definition: `"resourceRequirements": [{"type": "GPU", "value": "1"}]`
+- RDS PostgreSQL with pgvector extension
+
+**GCP Cloud Run + GPU**
+- Machine type: `nvidia-l4` or `nvidia-t4`
+- Cloud SQL PostgreSQL with pgvector
+
+**Azure Container Apps + GPU**
+- Workload profile: `NC-T4` or `NC-A10`
+- Azure Database for PostgreSQL with pgvector

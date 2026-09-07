@@ -1,33 +1,69 @@
-FROM python:3.12-slim
+# ── Build stage: CPU only, no GPU needed ──────────────────────────
+FROM python:3.12-slim AS builder
 
 WORKDIR /app
 
-# Install system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy only requirements first for layer caching
 COPY pyproject.toml .
+COPY backend/ backend/
+COPY rag/ rag/
+COPY preprocessing/ preprocessing/
 
-# Install Python dependencies
 RUN pip install --no-cache-dir .
-RUN pip install --no-cache-dir fastapi uvicorn pydantic-settings python-dotenv \
-    asyncpg pgvector sentence-transformers torch transformers accelerate bitsandbytes
+RUN pip install --no-cache-dir \
+    fastapi uvicorn pydantic-settings python-dotenv \
+    asyncpg pgvector sentence-transformers \
+    transformers accelerate bitsandbytes \
+    torch --index-url https://download.pytorch.org/whl/cu124
+
+# ── Runtime stage ─────────────────────────────────────────────────
+FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip python3-venv \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy Python packages from builder
+COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /usr/local/bin /usr/local/bin
+COPY --from=builder /usr/lib/python3/dist-packages /usr/lib/python3/dist-packages
+
+WORKDIR /app
 
 # Copy application code
 COPY backend/ backend/
 COPY rag/ rag/
 COPY preprocessing/ preprocessing/
 
-# Set environment variables
+# Environment
 ENV PYTHONPATH=/app
-ENV APP_ENV=development
+ENV PYTHONUNBUFFERED=1
+ENV APP_ENV=production
+ENV DEBUG=false
+ENV LLM_PROVIDER=qwen_local
+ENV LLM_MODEL=Qwen/Qwen3-1.7B
+ENV LLM_DEVICE=auto
+ENV LOCAL_MODEL_4BIT=true
+ENV MAX_NEW_TOKENS=2048
+ENV TEMPERATURE=0.7
+ENV TOP_P=0.9
+ENV BACKEND_HOST=0.0.0.0
+ENV BACKEND_PORT=8000
+
+# HuggingFace cache — mount a volume here in production
+ENV HF_HOME=/app/hf_cache
+ENV TRANSFORMERS_CACHE=/app/hf_cache
+RUN mkdir -p /app/hf_cache
 
 EXPOSE 8000
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+    CMD python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
 
-CMD ["python", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python3", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
