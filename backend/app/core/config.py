@@ -34,8 +34,22 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     EMBEDDING_DIMENSION: int = 384
 
-    # Demo RAG
+    # Demo RAG — public sample documents
     DEMO_INDEX_DIR: str = "./demo_index"
+
+    # Demo RAG — crime/case documents (separate index)
+    CRIME_INDEX_DIR: str = "./crime_demo_index"
+    CRIME_DOCS_DIR: str = "./CRIME AND POLICE DOCUMENTS"
+
+    # Source categories: public | crime_case_demo | sop | legal | training
+    SOURCE_CATEGORIES: List[str] = [
+        "public",
+        "crime_case_demo",
+        "sop",
+        "legal",
+        "training",
+    ]
+
     RAG_TOP_K: int = 5
     RAG_CHUNK_SIZE: int = 512
     RAG_CHUNK_OVERLAP: int = 64

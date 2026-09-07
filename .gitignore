@@ -82,6 +82,14 @@ model_weights/
 *.sqlite
 *.db
 
+# ---- RAG Index (generated, not source) ----
+demo_index/
+crime_demo_index/
+data/raw/
+
+# ---- Source Documents (sensitive, not committed) ----
+CRIME AND POLICE DOCUMENTS/
+
 # ---- Docker ----
 docker-compose.override.yml
 
