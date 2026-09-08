@@ -55,7 +55,10 @@ class FixedSizeChunker(DocumentChunker):
                 )
                 chunk_index += 1
 
-            # Move to next chunk with overlap
-            start = end - chunk_overlap if end < len(text) else len(text)
+            # Move to next chunk with overlap (ensure forward progress)
+            if end < len(text):
+                start = max(start + 1, end - chunk_overlap)
+            else:
+                start = len(text)
 
         return chunks

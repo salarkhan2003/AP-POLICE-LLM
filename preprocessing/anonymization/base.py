@@ -13,6 +13,8 @@ class PIIType(Enum):
     EMAIL = "email"
     ADDRESS = "address"
     ID_NUMBER = "id_number"
+    AADHAAR = "aadhaar"
+    PAN = "pan"
     DATE_OF_BIRTH = "date_of_birth"
     VEHICLE_NUMBER = "vehicle_number"
     GPS_COORDINATE = "gps_coordinate"
