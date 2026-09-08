@@ -28,6 +28,15 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
+# Minimum confidence score below which the system abstains from answering
+ABSTENTION_THRESHOLD = 0.15
+
+ABSTENTION_MESSAGE = (
+    "I could not find sufficient information in the available documents "
+    "to answer this reliably. Please rephrase your query or consult "
+    "the relevant police manual or legal reference directly."
+)
+
 
 def get_llm_provider() -> LLMProvider:
     """Get LLM provider from settings."""
@@ -75,6 +84,17 @@ class SourceDocument(BaseModel):
     page_number: Optional[int] = None
     relevance_score: float
     source_category: Optional[str] = None
+    chunk_preview: Optional[str] = None
+
+
+class EvidenceInfo(BaseModel):
+    """Retrieval evidence metadata."""
+
+    total_chunks_retrieved: int
+    top_score: float
+    avg_score: float
+    source_index: str
+    abstained: bool
 
 
 class ChatResponse(BaseModel):
@@ -82,6 +102,7 @@ class ChatResponse(BaseModel):
 
     answer: str
     sources: List[SourceDocument]
+    evidence: EvidenceInfo
     confidence: float
     retrieved_chunks: List[dict]
     query_id: str
@@ -94,8 +115,8 @@ async def query_copilot(request: ChatRequest):
     """Query the AI copilot.
 
     Routes to the appropriate FAISS index based on source_category:
-    - "public" → demo_index (sample documents)
-    - "crime_case_demo" → crime_demo_index (crime/case documents)
+    - "public" -> demo_index (sample documents)
+    - "crime_case_demo" -> crime_demo_index (crime/case documents)
 
     Only retrieved context chunks are sent to Groq — never full documents.
     """
@@ -113,50 +134,80 @@ async def query_copilot(request: ChatRequest):
     except Exception as e:
         logger.warning(f"RAG retrieval failed (continuing without context): {e}")
 
-    # Step 2: Track citations from retrieved chunks
-    citation_tracker = CitationTracker()
-    for chunk in retrieval_chunks:
-        citation_tracker.add_citation(chunk, chunk.get("score", 0.0))
+    # Step 2: Calculate confidence from retrieval scores
+    if retrieval_chunks:
+        scores = [c.get("score", 0.0) for c in retrieval_chunks]
+        avg_score = sum(scores) / len(scores)
+        top_score = max(scores)
+        confidence = min(avg_score, 1.0)
+    else:
+        avg_score = 0.0
+        top_score = 0.0
+        confidence = 0.0
 
-    # Step 3: Build prompt (only retrieved context is included)
-    prompt = prompt_builder.build(
-        query=request.query,
-        context_chunks=retrieval_chunks,
-        language=request.language,
-    )
+    # Step 3: Check abstention threshold
+    abstained = confidence < ABSTENTION_THRESHOLD and top_score < ABSTENTION_THRESHOLD
 
-    # Step 4: Generate response via Groq (only the prompt, not full documents)
-    response_text = await llm_provider.generate(
-        prompt,
-        max_tokens=settings.MAX_NEW_TOKENS,
-        temperature=settings.TEMPERATURE,
-        top_p=settings.TOP_P,
-    )
+    if abstained:
+        # Return abstention response — no LLM call
+        answer = ABSTENTION_MESSAGE
+        sources = []
+    else:
+        # Step 4: Track citations from retrieved chunks
+        citation_tracker = CitationTracker()
+        for chunk in retrieval_chunks:
+            citation_tracker.add_citation(chunk, chunk.get("score", 0.0))
+
+        # Step 5: Build prompt (only retrieved context is included)
+        prompt = prompt_builder.build(
+            query=request.query,
+            context_chunks=retrieval_chunks,
+            language=request.language,
+        )
+
+        # Step 6: Generate response via Groq (only the prompt, not full documents)
+        answer = await llm_provider.generate(
+            prompt,
+            max_tokens=settings.MAX_NEW_TOKENS,
+            temperature=settings.TEMPERATURE,
+            top_p=settings.TOP_P,
+        )
+
+        # Step 7: Format sources with chunk previews
+        sources = []
+        for citation in citation_tracker.get_citations():
+            # Find the matching chunk for preview text
+            chunk_preview = None
+            for chunk in retrieval_chunks:
+                if chunk.get("title") == citation.title:
+                    raw = chunk.get("content", "")
+                    chunk_preview = raw[:200] + "..." if len(raw) > 200 else raw
+                    break
+            sources.append(SourceDocument(
+                title=citation.title,
+                document_type=citation.document_type,
+                page_number=citation.page_number,
+                relevance_score=citation.relevance_score,
+                source_category=request.source_category,
+                chunk_preview=chunk_preview,
+            ))
 
     # Update health status on first successful generation
     set_model_status(True, settings.LLM_PROVIDER, settings.GROQ_MODEL)
 
-    # Step 5: Format sources (no content exposed in response)
-    sources = []
-    for citation in citation_tracker.get_citations():
-        sources.append(SourceDocument(
-            title=citation.title,
-            document_type=citation.document_type,
-            page_number=citation.page_number,
-            relevance_score=citation.relevance_score,
-            source_category=request.source_category,
-        ))
-
-    # Calculate confidence based on retrieval scores
-    if retrieval_chunks:
-        avg_score = sum(c.get("score", 0) for c in retrieval_chunks) / len(retrieval_chunks)
-        confidence = min(avg_score, 1.0)
-    else:
-        confidence = 0.0
+    # Build evidence info
+    evidence = EvidenceInfo(
+        total_chunks_retrieved=len(retrieval_chunks),
+        top_score=round(top_score, 4),
+        avg_score=round(avg_score, 4),
+        source_index=request.source_category,
+        abstained=abstained,
+    )
 
     return ChatResponse(
-        answer=response_text,
+        answer=answer,
         sources=sources,
+        evidence=evidence,
         confidence=confidence,
         retrieved_chunks=retrieval_chunks,
         query_id=str(uuid4()),
