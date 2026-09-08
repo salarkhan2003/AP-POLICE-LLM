@@ -44,15 +44,19 @@ class EmbeddingService(ABC):
 class SentenceTransformerEmbedding(EmbeddingService):
     """Embedding service using sentence-transformers."""
 
-    def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2"):
+    def __init__(self, model_name: str = None):
         """Initialize embedding service.
 
         Args:
             model_name: Name of the sentence-transformer model.
+                        Defaults to settings.EMBEDDING_MODEL.
         """
+        if model_name is None:
+            from backend.app.core.config import settings
+            model_name = settings.EMBEDDING_MODEL
         self.model_name = model_name
         self._model = None
-        self._dimension = 384  # Default for all-MiniLM-L6-v2
+        self._dimension = None
 
     def _load_model(self):
         """Lazy load the model."""

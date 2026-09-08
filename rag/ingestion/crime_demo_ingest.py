@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from rag.embeddings.embedding_service import SentenceTransformerEmbedding
 from rag.vector_store.faiss_store import FaissVectorStore
+from backend.app.core.config import settings
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(levelname)s | %(message)s")
@@ -206,7 +207,7 @@ async def ingest(data_dir: str, index_dir: str, chunk_size: int = 512, chunk_ove
         chunk["embedding"] = emb
 
     logger.info("Building FAISS index...")
-    store = FaissVectorStore(index_dir=index_dir)
+    store = FaissVectorStore(index_dir=index_dir, dimension=settings.EMBEDDING_DIMENSION)
     await store.add(all_chunks)
 
     # Summary (no document content logged)

@@ -31,8 +31,8 @@ class Settings(BaseSettings):
     TOP_P: float = 0.9
 
     # Embeddings (for demo RAG)
-    EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
-    EMBEDDING_DIMENSION: int = 384
+    EMBEDDING_MODEL: str = "sentence-transformers/all-mpnet-base-v2"
+    EMBEDDING_DIMENSION: int = 768
 
     # Demo RAG — public sample documents
     DEMO_INDEX_DIR: str = "./demo_index"

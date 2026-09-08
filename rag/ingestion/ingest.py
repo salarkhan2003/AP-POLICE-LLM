@@ -37,7 +37,7 @@ async def main():
     parser.add_argument(
         "--embedding-model",
         type=str,
-        default="sentence-transformers/all-MiniLM-L6-v2",
+        default="sentence-transformers/all-mpnet-base-v2",
         help="Embedding model name"
     )
     parser.add_argument(

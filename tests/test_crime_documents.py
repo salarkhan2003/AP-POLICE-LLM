@@ -91,6 +91,7 @@ It does not contain any real case data or confidential information.
         from rag.ingestion.crime_demo_ingest import _load_documents, _chunk_text
         from rag.vector_store.faiss_store import FaissVectorStore
         from rag.embeddings.embedding_service import SentenceTransformerEmbedding
+        from backend.app.core.config import settings
         import uuid
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -128,7 +129,7 @@ It does not contain any real case data or confidential information.
 
             # Store
             index_dir = os.path.join(tmpdir, "test_crime_index")
-            store = FaissVectorStore(index_dir=index_dir)
+            store = FaissVectorStore(index_dir=index_dir, dimension=settings.EMBEDDING_DIMENSION)
             asyncio.run(store.add(all_chunks))
 
             assert store.chunk_count() == len(all_chunks)
@@ -142,11 +143,12 @@ class TestCrimeRetrieval:
         from rag.vector_store.faiss_store import FaissVectorStore
         from rag.retrieval.retrieval_service import RetrievalService
         from rag.embeddings.embedding_service import SentenceTransformerEmbedding
+        from backend.app.core.config import settings
         import uuid
 
         with tempfile.TemporaryDirectory() as tmpdir:
             embedding_service = SentenceTransformerEmbedding()
-            store = FaissVectorStore(index_dir=tmpdir, dimension=384)
+            store = FaissVectorStore(index_dir=tmpdir, dimension=settings.EMBEDDING_DIMENSION)
 
             # Add synthetic chunks
             texts = [
@@ -189,11 +191,12 @@ class TestCrimeRetrieval:
         from rag.vector_store.faiss_store import FaissVectorStore
         from rag.retrieval.retrieval_service import RetrievalService
         from rag.embeddings.embedding_service import SentenceTransformerEmbedding
+        from backend.app.core.config import settings
         import uuid
 
         with tempfile.TemporaryDirectory() as tmpdir:
             embedding_service = SentenceTransformerEmbedding()
-            store = FaissVectorStore(index_dir=tmpdir, dimension=384)
+            store = FaissVectorStore(index_dir=tmpdir, dimension=settings.EMBEDDING_DIMENSION)
 
             texts = ["Criminal procedure guidelines for police"]
             embeddings = asyncio.run(embedding_service.embed(texts))
@@ -311,3 +314,95 @@ class TestSourceCategoryConfig:
 
         assert settings.CRIME_INDEX_DIR
         assert settings.CRIME_INDEX_DIR != settings.DEMO_INDEX_DIR
+
+
+class TestEmbeddingModelConfig:
+    """Tests for embedding model configuration and index verification."""
+
+    def test_embedding_model_is_mpnet(self):
+        """Test that the configured embedding model is all-mpnet-base-v2."""
+        from backend.app.core.config import settings
+
+        assert settings.EMBEDDING_MODEL == "sentence-transformers/all-mpnet-base-v2"
+
+    def test_embedding_dimension_is_768(self):
+        """Test that the configured embedding dimension is 768."""
+        from backend.app.core.config import settings
+
+        assert settings.EMBEDDING_DIMENSION == 768
+
+    def test_embedding_service_loads_correct_model(self):
+        """Test that SentenceTransformerEmbedding loads the configured model."""
+        from rag.embeddings.embedding_service import SentenceTransformerEmbedding
+        from backend.app.core.config import settings
+
+        service = SentenceTransformerEmbedding()
+        assert service.model_name == settings.EMBEDDING_MODEL
+
+    def test_embedding_service_dimension_matches_config(self):
+        """Test that embedding service dimension matches configuration."""
+        from rag.embeddings.embedding_service import SentenceTransformerEmbedding
+        from backend.app.core.config import settings
+
+        service = SentenceTransformerEmbedding()
+        dim = service.dimension()
+        assert dim == settings.EMBEDDING_DIMENSION
+        assert dim == 768
+
+    def test_crime_index_has_correct_dimension(self):
+        """Test that the crime_demo_index FAISS index has dimension 768."""
+        import faiss
+        import os
+        from backend.app.core.config import settings
+
+        index_path = os.path.join(settings.CRIME_INDEX_DIR, "index.faiss")
+        if not os.path.exists(index_path):
+            pytest.skip("crime_demo_index not built yet")
+
+        index = faiss.read_index(index_path)
+        assert index.d == 768
+        assert index.ntotal > 0
+
+    def test_crime_index_chunks_have_metadata(self):
+        """Test that crime_demo_index chunks contain required metadata fields."""
+        import json
+        import os
+        from backend.app.core.config import settings
+
+        chunks_path = os.path.join(settings.CRIME_INDEX_DIR, "chunks.json")
+        if not os.path.exists(chunks_path):
+            pytest.skip("crime_demo_index not built yet")
+
+        with open(chunks_path, "r", encoding="utf-8") as f:
+            chunks = json.load(f)
+
+        assert len(chunks) > 0
+        for chunk in chunks:
+            assert "id" in chunk
+            assert "document_id" in chunk
+            assert "content" in chunk
+            assert "title" in chunk
+            assert "metadata" in chunk
+            assert chunk["metadata"].get("source_category") == "crime_case_demo"
+
+    def test_crime_index_returns_results_with_metadata(self):
+        """Test that crime index retrieval returns chunks with correct metadata."""
+        from rag.vector_store.faiss_store import FaissVectorStore
+        from rag.retrieval.retrieval_service import RetrievalService
+        from rag.embeddings.embedding_service import SentenceTransformerEmbedding
+        from backend.app.core.config import settings
+        import os
+
+        if not os.path.exists(os.path.join(settings.CRIME_INDEX_DIR, "index.faiss")):
+            pytest.skip("crime_demo_index not built yet")
+
+        embedding_service = SentenceTransformerEmbedding()
+        store = FaissVectorStore(index_dir=settings.CRIME_INDEX_DIR, dimension=settings.EMBEDDING_DIMENSION)
+        retrieval_service = RetrievalService(embedding_service=embedding_service, vector_store=store)
+
+        result = asyncio.run(retrieval_service.retrieve("FIR registration", top_k=3))
+
+        assert result.total_results > 0
+        for chunk in result.chunks:
+            assert "title" in chunk
+            assert "metadata" in chunk
