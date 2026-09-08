@@ -1,12 +1,12 @@
 # Retrieval Improvement Comparison Report
 
-**Date:** 2026-09-08 11:52:05
+**Date:** 2026-09-08 12:39:17
 
 ## Retrieval Configuration Comparison
 
 | Config | Recall@1 | Recall@3 | Recall@5 | MRR | Avg Time | Chunks |
 |--------|----------|----------|----------|-----|----------|--------|
-| **qe_hybrid** | 41.7% (+0.0%) | 69.4% (+5.6%) | 75.0% (+2.8%) | 0.551 (+0.019) | 0.551 (+0.019) | 897ms | 537 |
+| **semantic_qe_hybrid** | 36.1% (-5.6%) | 66.7% (+2.8%) | 80.6% (+8.3%) | 0.535 (+0.003) | 0.535 (+0.003) | 498ms | 433 |
 
 ## Error Analysis — Failed Retrieval Cases
 
