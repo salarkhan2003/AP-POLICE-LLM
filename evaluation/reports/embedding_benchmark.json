@@ -1,0 +1,410 @@
+{
+  "date": "2026-09-08 12:55:15",
+  "dataset": "evaluation/data/crime_case_qa.jsonl",
+  "total_questions": 36,
+  "models_evaluated": 4,
+  "source_chunks": 537,
+  "results": [
+    {
+      "model": "all-MiniLM-L6-v2",
+      "dimension": 384,
+      "family": "general",
+      "recall_at_1": 0.4722222222222222,
+      "recall_at_3": 0.6944444444444444,
+      "recall_at_5": 0.75,
+      "mrr": 0.5833333333333334,
+      "avg_latency_ms": 26.634110344780815,
+      "index_size_mb": 0.7866640090942383,
+      "embed_time_s": 0
+    },
+    {
+      "model": "all-mpnet-base-v2",
+      "dimension": 768,
+      "family": "general",
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_3": 0.7777777777777778,
+      "recall_at_5": 0.8055555555555556,
+      "mrr": 0.6828703703703703,
+      "avg_latency_ms": 30.837833881378174,
+      "index_size_mb": 1.5732851028442383,
+      "embed_time_s": 0
+    },
+    {
+      "model": "bge-base-en-v1.5",
+      "dimension": 768,
+      "family": "retrieval",
+      "recall_at_1": 0.5555555555555556,
+      "recall_at_3": 0.6388888888888888,
+      "recall_at_5": 0.7777777777777778,
+      "mrr": 0.6212962962962963,
+      "avg_latency_ms": 30.328114827473957,
+      "index_size_mb": 1.5732851028442383,
+      "embed_time_s": 0
+    },
+    {
+      "model": "bge-small-en-v1.5",
+      "dimension": 384,
+      "family": "retrieval",
+      "recall_at_1": 0.4722222222222222,
+      "recall_at_3": 0.6388888888888888,
+      "recall_at_5": 0.75,
+      "mrr": 0.5726851851851852,
+      "avg_latency_ms": 27.626030974917942,
+      "index_size_mb": 0.7866640090942383,
+      "embed_time_s": 0
+    }
+  ],
+  "baseline_model": "all-MiniLM-L6-v2",
+  "best_model": "all-mpnet-base-v2",
+  "failures": [
+    {
+      "index": 2,
+      "question": "What does the Bharatiya Nyaya Sanhita (BNS) say about punishment for murder?",
+      "expected": [
+        "Bns"
+      ],
+      "baseline_retrieved": [
+        "Sho Booklet English Hindi 1 1",
+        "Bns"
+      ],
+      "best_retrieved": [
+        "Sho Booklet English Hindi 1 1",
+        "Bns"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 5,
+      "question": "What is the role of the SHO in maintaining law and order?",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "best_retrieved": [
+        "Bns",
+        "Guidelines Bnss",
+        "Sop Fir Registration"
+      ],
+      "category": "terminology_mismatch",
+      "reason": "Query terms don't match document phrasing"
+    },
+    {
+      "index": 8,
+      "question": "What procedures must be followed when recording a dying declaration?",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "best_retrieved": [
+        "Final Bsa Book",
+        "Sop Fir Registration"
+      ],
+      "category": "content_gap",
+      "reason": "Document lacks specific section on this topic"
+    },
+    {
+      "index": 9,
+      "question": "What are the guidelines for conducting a search and seizure operation?",
+      "expected": [
+        "Guidelines Bnss"
+      ],
+      "baseline_retrieved": [
+        "Sho Booklet English Hindi 1 1",
+        "Sop Fir Registration"
+      ],
+      "best_retrieved": [
+        "Bns",
+        "Guidelines Bnss",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 13,
+      "question": "What are the powers of a Station House Officer regarding station diary entries?",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "best_retrieved": [
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "category": "content_gap",
+      "reason": "Document lacks specific section on this topic"
+    },
+    {
+      "index": 14,
+      "question": "What sections of BNS deal with offences against the state?",
+      "expected": [
+        "Bns"
+      ],
+      "baseline_retrieved": [
+        "Sop Fir Registration",
+        "Final Bsa Book",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "best_retrieved": [
+        "Sop Fir Registration",
+        "Final Bsa Book",
+        "Guidelines Bnss"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 15,
+      "question": "What is the procedure for handling juveniles in conflict with law?",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Sho Booklet English Hindi 1 1",
+        "Guidelines Bnss"
+      ],
+      "best_retrieved": [
+        "Sho Booklet English Hindi 1 1",
+        "Bns"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 16,
+      "question": "What are the requirements for conducting a test identification parade (TIP)?",
+      "expected": [
+        "Guidelines Bnss"
+      ],
+      "baseline_retrieved": [
+        "Sop Fir Registration",
+        "Final Bsa Book",
+        "Bns"
+      ],
+      "best_retrieved": [
+        "Sop Fir Registration",
+        "Final Bsa Book",
+        "Bns"
+      ],
+      "category": "terminology_mismatch",
+      "reason": "Query terms don't match document phrasing"
+    },
+    {
+      "index": 17,
+      "question": "What provisions exist under BNSS for protection of witnesses?",
+      "expected": [
+        "Guidelines Bnss"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Guidelines Bnss",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "best_retrieved": [
+        "Final Bsa Book",
+        "Bns",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 18,
+      "question": "What is the procedure for handling a missing persons complaint?",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "best_retrieved": [
+        "Guidelines Bnss",
+        "Sop Fir Registration"
+      ],
+      "category": "content_gap",
+      "reason": "Document lacks specific section on this topic"
+    },
+    {
+      "index": 21,
+      "question": "What are the procedures for handling evidence at a crime scene?",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Guidelines Bnss"
+      ],
+      "best_retrieved": [
+        "Final Bsa Book",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 22,
+      "question": "What are the sections of BNS that deal with sexual offences?",
+      "expected": [
+        "Bns"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Bns",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "best_retrieved": [
+        "Sop Fir Registration",
+        "Guidelines Bnss",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 23,
+      "question": "What is the procedure for handling a case of unnatural death?",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Bns"
+      ],
+      "best_retrieved": [
+        "Final Bsa Book",
+        "Bns"
+      ],
+      "category": "terminology_mismatch",
+      "reason": "Query terms don't match document phrasing"
+    },
+    {
+      "index": 24,
+      "question": "What are the provisions for electronic evidence under BNSS?",
+      "expected": [
+        "Guidelines Bnss"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Sho Booklet English Hindi 1 1",
+        "Sop Fir Registration"
+      ],
+      "best_retrieved": [
+        "Final Bsa Book"
+      ],
+      "category": "content_gap",
+      "reason": "Document lacks specific section on this topic"
+    },
+    {
+      "index": 25,
+      "question": "What are the disciplinary actions that can be taken against a police officer for",
+      "expected": [
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "baseline_retrieved": [
+        "Bns",
+        "Sop Fir Registration"
+      ],
+      "best_retrieved": [
+        "Sop Fir Registration",
+        "Guidelines Bnss",
+        "Bns"
+      ],
+      "category": "content_gap",
+      "reason": "Document lacks specific section on this topic"
+    },
+    {
+      "index": 27,
+      "question": "What are the rights of an arrested person as per BNS and BNSS?",
+      "expected": [
+        "Guidelines Bnss",
+        "Bns"
+      ],
+      "baseline_retrieved": [
+        "Bns",
+        "Guidelines Bnss",
+        "Sho Booklet English Hindi 1 1"
+      ],
+      "best_retrieved": [
+        "Sho Booklet English Hindi 1 1",
+        "Bns"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 28,
+      "question": "What are the procedures for handling property recovered during investigation?",
+      "expected": [
+        "Guidelines Bnss"
+      ],
+      "baseline_retrieved": [
+        "Guidelines Bnss",
+        "Final Bsa Book",
+        "Bns"
+      ],
+      "best_retrieved": [
+        "Sop Fir Registration",
+        "Guidelines Bnss",
+        "Bns"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 29,
+      "question": "What are the offences related to cybercrime under BNS?",
+      "expected": [
+        "Bns"
+      ],
+      "baseline_retrieved": [
+        "Sop Fir Registration",
+        "Sho Booklet English Hindi 1 1",
+        "Bns"
+      ],
+      "best_retrieved": [
+        "Final Bsa Book",
+        "Sho Booklet English Hindi 1 1",
+        "Bns"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    },
+    {
+      "index": 32,
+      "question": "What is the process for extradition of an accused person to India?",
+      "expected": [
+        "Guidelines Bnss"
+      ],
+      "baseline_retrieved": [
+        "Final Bsa Book",
+        "Guidelines Bnss",
+        "Bns"
+      ],
+      "best_retrieved": [
+        "Sop Fir Registration",
+        "Bns"
+      ],
+      "category": "ranking_issue",
+      "reason": "Correct document in results but ranked below top-1"
+    }
+  ],
+  "failure_categories": {
+    "ranking_issue": 11,
+    "terminology_mismatch": 3,
+    "content_gap": 5
+  }
+}
